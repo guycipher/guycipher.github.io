@@ -1,6 +1,7 @@
 :root {
     --accent: #EDE6D6;        /* bone: the name on the poster */
-    --hover: #5C5A57;         /* hover on the light page: dark grey, readable on paper */
+    --hover: #5C5A57;         /* focus outline on the light page */
+    --gold: #E6C31E;          /* drop cap, link hover text and underline */
     --yellow: #E8C45C;        /* dark yellow photo highlight */
     --navy: #142B3E;
     --black: #0B0B0B;
@@ -27,7 +28,7 @@ body {
 img { display: block; max-width: 100%; }
 
 a { color: var(--black); text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
-a:hover { color: var(--hover); }
+a:hover { color: var(--gold); text-decoration-color: var(--gold); }
 :focus-visible { outline: 3px solid var(--hover); outline-offset: 3px; }
 
 .skip {
@@ -135,7 +136,7 @@ section + section { margin-top: clamp(5rem, 10vw, 8rem); }
     font-size: 5em;
     line-height: 0.78;
     padding: 0.05em 0.1em 0 0;
-    color: var(--black);
+    color: var(--gold);
 }
 
 /* Projects: staggered index that breaks out of the text column */
@@ -167,6 +168,7 @@ section + section { margin-top: clamp(5rem, 10vw, 8rem); }
     line-height: 0.8;
     color: transparent;
     -webkit-text-stroke: 2px var(--black);
+    transition: -webkit-text-stroke-color .2s ease;
     user-select: none;
 }
 
@@ -183,7 +185,7 @@ section + section { margin-top: clamp(5rem, 10vw, 8rem); }
 }
 
 .project__name a { text-decoration: none; color: var(--black); }
-.project__name a:hover { color: var(--hover); }
+.project__name a:hover { color: var(--gold); text-decoration: none; }
 
 .project p {
     position: relative;
@@ -199,7 +201,14 @@ section + section { margin-top: clamp(5rem, 10vw, 8rem); }
     height: 8px;
     background: var(--black);
     clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: background-color .2s ease;
 }
+
+/* hovering a project link turns its number outline and sharp rule gold */
+.project:has(.project__name a:hover) p::before,
+.project:has(.project__name a:focus-visible) p::before { background: var(--gold); }
+.project:has(.project__name a:hover) .project__no,
+.project:has(.project__name a:focus-visible) .project__no { -webkit-text-stroke-color: var(--gold); }
 
 .arrow { display: inline-block; transition: transform .2s ease; }
 a:hover .arrow { transform: translate(4px, -2px); }
@@ -223,7 +232,7 @@ a:hover .arrow { transform: translate(4px, -2px); }
     text-decoration: none;
     transition: color .2s ease, transform .2s ease;
 }
-.links a:hover { color: var(--hover); transform: translateX(0.25em); }
+.links a:hover { color: var(--gold); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; transform: translateX(0.25em); }
 
 @media (prefers-reduced-motion: reduce) {
     .arrow, .links a { transition: none; }
