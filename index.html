@@ -3,55 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Gaetano Padula - Home</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Alex Gaetano Padula</title>
     <meta name="description" content="Alex Gaetano Padula personal website.">
-    <meta name="keywords" content="alex padula, programmer, engineer, databases, storage, storage engines">
     <meta name="author" content="Alex Gaetano Padula">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="en">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0B0B0B">
+    <link rel="canonical" href="https://alexpadula.com/">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Alex Gaetano Padula">
+    <meta property="og:title" content="Alex Gaetano Padula">
+    <meta property="og:description" content="Software engineer researching, designing, and open-sourcing storage systems built from first principles.">
+    <meta property="og:url" content="https://alexpadula.com/">
+    <meta property="og:image" content="https://alexpadula.com/assets/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alex Gaetano Padula">
+    <meta property="profile:first_name" content="Alex">
+    <meta property="profile:last_name" content="Padula">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Gaetano Padula">
+    <meta name="twitter:description" content="Software engineer researching, designing, and open-sourcing storage systems built from first principles.">
+    <meta name="twitter:image" content="https://alexpadula.com/assets/og-cover.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://alexpadula.com/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Alex Gaetano Padula",
+            "url": "https://alexpadula.com/",
+            "image": "https://alexpadula.com/assets/alex2-cutout-805.webp",
+            "jobTitle": "Software Engineer",
+            "birthPlace": { "@type": "Place", "name": "Toronto, Canada" },
+            "email": "mailto:me@alexpadula.com",
+            "knowsAbout": ["Storage engines", "Databases", "C", "Go", "Rust"],
+            "sameAs": [
+                "https://github.com/guycipher",
+                "https://www.linkedin.com/in/alex-padula-82b05b185/"
+            ]
+        }
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Hanuman:wght@100;300;400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link  rel="stylesheet" href="assets/styles.css"></link>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap">
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>Alex Gaetano Padula</h1>
-        <div class="header-links">
-            <a href="https://github.com/guycipher" target="_blank">GitHub</a>
-            <a href="mailto:me@alexpadula.com">Email</a>
-            <a href="https://www.linkedin.com/in/alex-padula-82b05b185/" target="_blank">LinkedIn</a>
-        </div>
-    </div>
+<a class="skip" href="#about">Skip to content</a>
 
-    <div class="content">
-        <p>
-<img src="assets/alex2.jpeg" alt="Alex Padula" style="float: left; margin-right: 20px; margin-bottom: 20px; max-width: 168px; border-radius: 2px;">
-I was born in Toronto, Canada, on August 2, 1995. I got my first computer at the age of seven and quickly became obsessed with it. I would spend hours taking apart hardware, studying its internal components, and putting everything back together. Eventually, that curiosity extended beyond hardware and into software.<br><br>
+<div class="spread">
+    <!-- Left page: cover -->
+    <header class="cover">
+        <h1 class="masthead">
+            <span class="masthead__first">Alex Gaetano</span>
+            <span class="masthead__last">Padula</span>
+        </h1>
+        <img class="cover__photo"
+             src="assets/alex2-cutout-805.webp"
+             srcset="assets/alex2-cutout-480.webp 480w, assets/alex2-cutout-805.webp 805w"
+             sizes="(max-width: 960px) 100vw, 50vw"
+             width="805" height="573"
+             alt="Alex Gaetano Padula smiling, wearing a beanie, glasses and a hoodie"
+             fetchpriority="high">
+    </header>
 
-At thirteen, I developed an interest in programming and began independently studying programming concepts, languages, and computer science fundamentals. After a couple of years of experimenting with languages like C, C++, and Java, I found my way into web development, learning PHP and MySQL on the backend and HTML, JavaScript, and CSS on the frontend.<br><br>
+    <!-- Right page: bio -->
+    <main class="page" id="about">
+        <section aria-labelledby="about-title">
+            <h2 class="page__heading" id="about-title">About</h2>
 
-At sixteen, I started my own freelance development business, building a wide range of websites and applications for clients ranging from property owners to law firms. Over the years, I worked with an increasingly diverse set of technologies, including Ruby on Rails, React, Svelte, jQuery, Node.js, Go, and many others.<br><br>
+            <p class="dropcap">I was born in Toronto, Canada, on August 2, 1995. I got my first computer at the age of seven and quickly became obsessed with it. I would spend hours taking apart hardware, studying its internal components, and putting everything back together. Eventually, that curiosity extended beyond hardware and into software.</p>
 
-As my curiosity grew, so did my interests. I explored different career paths, but technology remained a constant. Regardless of what I was pursuing at the time, I continued studying, experimenting, building projects, and keeping up with emerging technologies and developments in the field.<br><br>
+            <p>At thirteen, I developed an interest in programming and began independently studying programming concepts, languages, and computer science fundamentals. After a couple of years of experimenting with languages like C, C++, and Java, I found my way into web development, learning PHP and MySQL on the backend and HTML, JavaScript, and CSS on the frontend.</p>
 
-My favorite programming languages have always been C and Go, and more recently, Rust. I've always been drawn to the process of creating and building things, whether that's constructing high-rise buildings and houses as a carpenter, designing landscapes as a hardscaper, producing sounds for a song, or engineering software and applications. I approach everything with genuine passion and childlike curiosity, pursuing ideas with an intensity that can sometimes seem a little unusual to others.<br><br>
+            <p>At sixteen, I started my own freelance development business, building a wide range of websites and applications for clients ranging from property owners to law firms. Over the years, I worked with an increasingly diverse set of technologies, including Ruby on Rails, React, Svelte, jQuery, Node.js, Go, and many others.</p>
 
-More recently, I've been channeling much of that curiosity into researching, designing, and open-sourcing storage systems built from first principles. This involves tearing apart existing implementations, understanding the underlying design decisions, identifying their limitations, and exploring how things can be built differently and better. I'm particularly interested in understanding systems at their lowest levels and developing new approaches.
+            <p>As my curiosity grew, so did my interests. I explored different career paths, but technology remained a constant. Regardless of what I was pursuing at the time, I continued studying, experimenting, building projects, and keeping up with emerging technologies and developments in the field.</p>
 
-        </p>
+            <p>My favorite programming languages have always been C and Go, and more recently, Rust. I've always been drawn to the process of creating and building things, whether that's constructing high-rise buildings and houses as a carpenter, designing landscapes as a hardscaper, producing sounds for a song, or engineering software and applications. I approach everything with genuine passion and childlike curiosity, pursuing ideas with an intensity that can sometimes seem a little unusual to others.</p>
 
-    <br>
-<p>I spend most of my time nowadays working on:
-    <ul>
-        <li><a href="https://tidesdb.com">TidesDB</a>, a high-performance durable, portable, transactional embeddable storage engine designed for flash and RAM.</li>
-        <li><a href="https://turborel.com">Turborel</a>, a high-performance, full-featured, open-source relational database for running most modern applications on a unified, extensible system.</li>
-    </ul>
-    </p>
+            <p>More recently, I've been channeling much of that curiosity into researching, designing, and open-sourcing storage systems built from first principles. This involves tearing apart existing implementations, understanding the underlying design decisions, identifying their limitations, and exploring how things can be built differently and better. I'm particularly interested in understanding systems at their lowest levels and developing new approaches.</p>
+        </section>
 
-    </div>
+        <section class="projects-section" aria-labelledby="projects-title">
+            <h2 class="page__heading" id="projects-title">Projects</h2>
+            <p>I spend most of my time nowadays working on:</p>
+            <ol class="projects">
+                <li class="project">
+                    <span class="project__no" aria-hidden="true">01</span>
+                    <h3 class="project__name"><a href="https://tidesdb.com" rel="noopener" target="_blank">TidesDB<span class="arrow" aria-hidden="true"> ↗</span></a></h3>
+                    <p>A high-performance durable, portable, transactional embeddable storage engine designed for flash and RAM.</p>
+                </li>
+                <li class="project">
+                    <span class="project__no" aria-hidden="true">02</span>
+                    <h3 class="project__name"><a href="https://turborel.com" rel="noopener" target="_blank">Turborel<span class="arrow" aria-hidden="true"> ↗</span></a></h3>
+                    <p>A high-performance, full-featured, open-source relational database for running most modern applications on a unified, extensible system.</p>
+                </li>
+            </ol>
+        </section>
 
+        <footer>
+            <ul class="links">
+                <li><a href="https://github.com/guycipher" rel="noopener noreferrer me" target="_blank">GitHub<span class="arrow" aria-hidden="true"> →</span></a></li>
+                <li><a href="mailto:me@alexpadula.com">Email<span class="arrow" aria-hidden="true"> →</span></a></li>
+                <li><a href="https://www.linkedin.com/in/alex-padula-82b05b185/" rel="noopener noreferrer me" target="_blank">LinkedIn<span class="arrow" aria-hidden="true"> →</span></a></li>
+            </ul>
+        </footer>
+    </main>
 </div>
 </body>
 </html>

@@ -1,54 +1,269 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --accent: #EDE6D6;        /* bone: the name on the poster */
+    --hover: #5C5A57;         /* hover on the light page: dark grey, readable on paper */
+    --yellow: #E8C45C;        /* dark yellow photo highlight */
+    --navy: #142B3E;
+    --black: #0B0B0B;
+    --grey-1: #E8E6E3;        /* paper */
+
+    --serif: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+    --text: "Libre Bodoni", "Bodoni Moda", Georgia, serif;
+    /* one clean diagonal cut across the poster's bottom-right corner */
+    --cut: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+    --cut-mobile: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 0 100%);
 }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: "Times New Roman", serif;
-    line-height: 1.7;
-    color: #2b2b2b;
-    background: #dadada;
+    font-family: var(--text);
+    font-size: clamp(1.08rem, 1rem + 0.3vw, 1.22rem);
+    line-height: 1.85;
+    color: var(--black);
+    background: var(--grey-1);
+    -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: var(--black); text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:hover { color: var(--hover); }
+:focus-visible { outline: 3px solid var(--hover); outline-offset: 3px; }
+
+.skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--black); color: #fff; padding: 0.5rem 1rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Cover (left page) ---------- */
+.cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    background:
+        linear-gradient(180deg, rgba(11,11,11,.55) 0%, rgba(11,11,11,.35) 45%, rgba(11,11,11,.8) 100%),
+        url("linework.webp") center / cover,
+        var(--black);
+    clip-path: var(--cut-mobile);
+}
+
+.masthead, .page__heading, .dropcap::first-letter {
+    font-family: var(--serif);
+}
+
+.masthead {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 0;
+    text-align: center;
+    line-height: 1;
+}
+
+.masthead__first {
+    display: block;
+    font-size: 9vw;                    /* 0.474 x PADULA's size, so both lines are the same width */
+    white-space: nowrap;
+    font-weight: 600;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;              /* balance trailing letter-spacing */
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 0.12em;
+    color: var(--accent);
+}
+
+.masthead__last {
+    display: block;
+    font-size: 19vw;
+    font-weight: 900;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    line-height: 0.82;
+    color: var(--accent);
+}
+
+/* photo sits in front of the bottom of the masthead */
+.cover__photo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    margin-top: -4vw;
+    object-fit: cover;
+    object-position: 55% 0;
+}
+
+/* ---------- Bio (right page) ---------- */
+.page {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.page > * { max-width: 62ch; }
+
+.page p + p { margin-top: 1.4em; }
+
+.page__heading {
+    color: var(--black);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 1.6rem + 2.8vw, 3.8rem);
+    line-height: 1.05;
+    margin-bottom: 0.9em;
+}
+
+/* rules under headlines get the same diagonal corner cut as the poster */
+.page__heading::after {
+    content: "";
+    display: block;
+    width: 5rem;
+    height: 12px;
+    margin-top: 0.3em;
+    background: var(--black);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+section + section { margin-top: clamp(5rem, 10vw, 8rem); }
+
+.dropcap::first-letter {
+    float: left;
+    font-weight: 900;
+    font-size: 5em;
+    line-height: 0.78;
+    padding: 0.05em 0.1em 0 0;
+    color: var(--black);
+}
+
+/* Projects: staggered index that breaks out of the text column */
+.page > .projects-section { max-width: 52rem; }
+
+.projects {
+    list-style: none;
+    margin-top: 3.5rem;
+    display: grid;
+    gap: clamp(4rem, 8vw, 6rem);
+}
+
+.project {
+    position: relative;
+    width: min(100%, 34rem);
+}
+
+.project:nth-child(even) {
+    justify-self: end;
+    text-align: right;
+}
+
+.project__no {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-variation-settings: "opsz" 96;
+    font-size: clamp(6rem, 4rem + 7vw, 10rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--black);
+    user-select: none;
+}
+
+
+.project__name {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 1.8rem + 3vw, 4.4rem);
+    line-height: 1;
+    margin-top: 0.35rem;
+}
+
+.project__name a { text-decoration: none; color: var(--black); }
+.project__name a:hover { color: var(--hover); }
+
+.project p {
+    position: relative;
+    margin-top: 0.8rem;
+    padding-top: calc(0.8rem + 8px);
+    color: var(--black);
+}
+
+.project p::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: var(--black);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.arrow { display: inline-block; transition: transform .2s ease; }
+a:hover .arrow { transform: translate(4px, -2px); }
+
+/* Bottom links: big stacked list */
+.links {
+    list-style: none;
+    margin-top: clamp(6rem, 12vw, 9rem);
+    padding-top: 1.5rem;
+    border-top: 10px solid var(--black);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-variation-settings: "opsz" 96;
+    font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.6rem);
+    line-height: 1.12;
+}
+
+.links a {
+    display: inline-block;
+    color: var(--black);
+    text-decoration: none;
+    transition: color .2s ease, transform .2s ease;
+}
+.links a:hover { color: var(--hover); transform: translateX(0.25em); }
+
+@media (prefers-reduced-motion: reduce) {
+    .arrow, .links a { transition: none; }
+}
+
+/* ---------- Desktop spread: left page fixed, right page scrolls ---------- */
+@media (min-width: 960px) {
+    .cover {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 50vw;
+        justify-content: flex-end;
+        z-index: 1;
+        clip-path: var(--cut);
+    }
+    .masthead__last { font-size: 10vw; }
+    .masthead__first { font-size: 4.74vw; }
+    /* never grow past the photo's natural size; on short screens it shrinks and crops from the bottom */
+    .cover__photo {
+        margin-top: -2.2vw;
+        height: calc(50vw * 0.712);
+        flex: 0 1 auto;
+        min-height: 0;
+    }
+    .page { margin-left: 50vw; }
+
+}
+
+/* ---------- 404 ---------- */
+.notfound {
     min-height: 100vh;
+    display: grid;
+    place-content: center;
+    gap: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background:
+        linear-gradient(rgba(11,11,11,.6), rgba(11,11,11,.6)),
+        url("linework.webp") center / cover,
+        var(--black);
 }
-
-a, a:visited {
-    font-weight: bold;
-    color: #2b2b2b;
-    text-decoration: none;
-}
-
-a:hover {
-    color: #0f0f0f;
-    text-decoration: none;
-}
-
-.header {
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-    margin-bottom: 10px;
-}
-
-.header h1 {
-    font-size: 28px;
-    margin-bottom: 20px;
-}
-
-.header-links a {
-    padding-right: 10px;
-}
-
-.container {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 20px;;
-}
-
-.title {
-    font-weight: bolder;
-    font-size: 18px;
-}
-
-.content {
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
+.notfound .masthead__last { font-size: clamp(6rem, 25vw, 14rem); }
+.notfound a { color: #fff; }
